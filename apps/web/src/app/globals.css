@@ -78,3 +78,22 @@ h2 { font-size:clamp(30px,4vw,43px); margin:12px 0; letter-spacing:-.03em; }
 .whatsapp-float { position:fixed; z-index:50; right:22px; bottom:22px; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 22px; border-radius:999px; background:#25d366; color:#062312; font-weight:800; box-shadow:0 8px 28px rgba(0,0,0,.35); }
 .whatsapp-float:hover { transform:translateY(-2px); }
 @media (max-width:480px) { .whatsapp-float { right:14px; bottom:14px; min-height:48px; } }
+
+
+.products-section { background: linear-gradient(180deg,#080d16 0%,#0b1421 100%); }
+.products-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+.product-card { display:flex; flex-direction:column; min-height:330px; padding:25px; border:1px solid var(--line); border-radius:8px; background:linear-gradient(150deg,#111c2b,#0b111b); }
+.product-featured { border-color:rgba(229,207,138,.65); box-shadow:0 18px 48px rgba(0,0,0,.2); }
+.product-topline { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.product-topline .index { color:var(--gold); font-size:11px; letter-spacing:.12em; }
+.product-tag { color:#17130a; background:var(--gold-light); border-radius:999px; padding:5px 9px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+.product-card h3 { margin:23px 0 9px; font-size:21px; }
+.product-card p { color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 22px; }
+.product-price { display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:12px; }
+.product-price strong { color:var(--gold-light); font-size:27px; }
+.product-price span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.product-status { margin:12px 0 16px; color:#d8cda9; font-size:11px; }
+.product-interest { width:100%; }
+.products-note { margin:24px 0 0; max-width:900px; color:var(--muted); font-size:12px; line-height:1.7; }
+@media (max-width:900px) { .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .products-grid { grid-template-columns:1fr; } .product-card { min-height:300px; } }
