@@ -27,6 +27,15 @@ const services = [
   ["Marketing and digital marketing", "Practical marketing planning and digital support to help businesses reach more customers."],
 ];
 
+const pdfProducts = [
+  { title: "SME Business Toolkit", price: "R249", description: "A practical collection of guidance and working resources to help small businesses organise planning, finances and day-to-day administration.", featured: true },
+  { title: "Business Plan Builder", price: "R149", description: "A guided business-plan template to help entrepreneurs structure their idea, market, operations and financial assumptions." },
+  { title: "12-Month Cash-Flow Planner", price: "R149", description: "A straightforward monthly cash-flow planning template for forecasting receipts, payments and funding needs." },
+  { title: "Financial Statements Template Pack", price: "R199", description: "Illustrative profit-and-loss and balance-sheet templates for management and learning purposes; not audited financial statements." },
+  { title: "Tender Readiness Toolkit", price: "R249", description: "A practical preparation checklist and document-organising guide for businesses pursuing tender opportunities." },
+  { title: "Business Administration Pack", price: "R199", description: "Useful business administration checklists, record-keeping prompts and organisational templates." },
+];
+
 export default function BusinessConsultingPage() {
   return (
     <main className="site-shell">
@@ -38,6 +47,7 @@ export default function BusinessConsultingPage() {
           </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#services">Services</a>
+            <a href="#pdf-products">PDF products</a>
             <a href="#approach">How we work</a>
             <a href="#contact">Contact</a>
           </nav>
