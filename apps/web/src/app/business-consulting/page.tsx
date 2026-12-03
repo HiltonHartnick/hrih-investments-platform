@@ -8,6 +8,8 @@ const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
 const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
+const productEnquiryHref = (product: string) =>
+  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\\n\\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\\n\\nThank you.")}`;
 
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
@@ -91,6 +93,35 @@ export default function BusinessConsultingPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section products-section" id="pdf-products">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">HRIH digital resources</div>
+            <h2>Practical tools for business owners.</h2>
+            <p>Downloadable PDF guides and templates designed to help entrepreneurs plan, organise and manage their businesses. Prices shown are proposed launch prices.</p>
+          </div>
+          <div className="products-grid">
+            {pdfProducts.map((product, index) => (
+              <article className={product.featured ? "product-card product-featured" : "product-card"} key={product.title}>
+                <div className="product-topline">
+                  <span className="index">PDF RESOURCE / 0{index + 1}</span>
+                  {product.featured ? <span className="product-tag">Featured</span> : null}
+                </div>
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <div className="product-price">
+                  <strong>{product.price}</strong>
+                  <span>Proposed price</span>
+                </div>
+                <div className="product-status">In preparation · Not yet available for purchase</div>
+                <a className="button button-outline product-interest" href={productEnquiryHref(product.title)}>Register your interest</a>
+              </article>
+            ))}
+          </div>
+          <p className="products-note">Product prices are indicative proposed prices and may be confirmed before release. Registering interest does not place an order or create a payment obligation. Final PDFs and secure checkout will be provided once each product is ready.</p>
         </div>
       </section>
 
