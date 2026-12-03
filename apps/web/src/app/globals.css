@@ -72,3 +72,9 @@ h2 { font-size:clamp(30px,4vw,43px); margin:12px 0; letter-spacing:-.03em; }
   .cta-inner { align-items:flex-start; flex-direction:column; }
 }
 @media (max-width:480px) { .services-grid { grid-template-columns:1fr; } .container { width:min(100% - 30px,1120px); } }
+
+.button-whatsapp { border:1px solid #25d366; color:#b9ffd0; background:rgba(37,211,102,.10); }
+.button-whatsapp:hover { background:rgba(37,211,102,.2); }
+.whatsapp-float { position:fixed; z-index:50; right:22px; bottom:22px; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 22px; border-radius:999px; background:#25d366; color:#062312; font-weight:800; box-shadow:0 8px 28px rgba(0,0,0,.35); }
+.whatsapp-float:hover { transform:translateY(-2px); }
+@media (max-width:480px) { .whatsapp-float { right:14px; bottom:14px; min-height:48px; } }
