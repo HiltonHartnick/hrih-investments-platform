@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 const contactEmail = "info@hrihinvestments.net.za";
 const personalEmail = "hiltonhartnick@gmail.com";
+const whatsappHref = "https://wa.me/27610776410?text=" + encodeURIComponent("Good day HRIH Investments, I would like to enquire about your business consulting and bookkeeping services.");
 const subject = encodeURIComponent("Business consultation enquiry");
 const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
@@ -55,6 +56,7 @@ export default function BusinessConsultingPage() {
             <div className="hero-actions">
               <a className="button button-gold" href={enquiryHref}>Request a business consultation</a>
               <a className="button button-outline" href="#services">Explore our services</a>
+              <a className="button button-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat with HRIH Investments on WhatsApp">WhatsApp us</a>
             </div>
           </div>
           <aside className="hero-note">
@@ -140,6 +142,8 @@ export default function BusinessConsultingPage() {
           <a className="button button-gold" href={enquiryHref}>Enquire with HRIH Investments</a>
         </div>
       </section>
+
+      <a className="whatsapp-float" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat with HRIH Investments on WhatsApp">WhatsApp</a>
 
       <footer className="footer">
         <div className="container footer-inner">
