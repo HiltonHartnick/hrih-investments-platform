@@ -8,6 +8,8 @@ const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
 const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
+const productEnquiryHref = (product: string) =>
+  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
 
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
@@ -25,6 +27,15 @@ const services = [
   ["Marketing and digital marketing", "Practical marketing planning and digital support to help businesses reach more customers."],
 ];
 
+const pdfProducts = [
+  { title: "SME Business Toolkit", price: "R249", description: "A practical collection of guidance and working resources to help small businesses organise planning, finances and day-to-day administration.", featured: true },
+  { title: "Business Plan Builder", price: "R149", description: "A guided business-plan template to help entrepreneurs structure their idea, market, operations and financial assumptions." },
+  { title: "12-Month Cash-Flow Planner", price: "R149", description: "A straightforward monthly cash-flow planning template for forecasting receipts, payments and funding needs." },
+  { title: "Financial Statements Template Pack", price: "R199", description: "Illustrative profit-and-loss and balance-sheet templates for management and learning purposes; not audited financial statements." },
+  { title: "Tender Readiness Toolkit", price: "R249", description: "A practical preparation checklist and document-organising guide for businesses pursuing tender opportunities." },
+  { title: "Business Administration Pack", price: "R199", description: "Useful business administration checklists, record-keeping prompts and organisational templates." },
+];
+
 export default function BusinessConsultingPage() {
   return (
     <main className="site-shell">
@@ -36,6 +47,7 @@ export default function BusinessConsultingPage() {
           </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#services">Services</a>
+            <a href="#pdf-products">PDF products</a>
             <a href="#approach">How we work</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -91,6 +103,35 @@ export default function BusinessConsultingPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section products-section" id="pdf-products">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">HRIH digital resources</div>
+            <h2>Practical tools for business owners.</h2>
+            <p>Downloadable PDF guides and templates designed to help entrepreneurs plan, organise and manage their businesses. Prices shown are proposed launch prices.</p>
+          </div>
+          <div className="products-grid">
+            {pdfProducts.map((product, index) => (
+              <article className={product.featured ? "product-card product-featured" : "product-card"} key={product.title}>
+                <div className="product-topline">
+                  <span className="index">PDF RESOURCE / 0{index + 1}</span>
+                  {product.featured ? <span className="product-tag">Featured</span> : null}
+                </div>
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <div className="product-price">
+                  <strong>{product.price}</strong>
+                  <span>Proposed price</span>
+                </div>
+                <div className="product-status">In preparation · Not yet available for purchase</div>
+                <a className="button button-outline product-interest" href={productEnquiryHref(product.title)}>Register your interest</a>
+              </article>
+            ))}
+          </div>
+          <p className="products-note">Product prices are indicative proposed prices and may be confirmed before release. Registering interest does not place an order or create a payment obligation. Final PDFs and secure checkout will be provided once each product is ready.</p>
         </div>
       </section>
 
