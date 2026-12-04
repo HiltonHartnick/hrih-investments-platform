@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { CONSULTING_PRODUCTS, isConsultingProductId } from "@/lib/consulting-products";
-import { consultingQuery } from "@/lib/consulting-db";
+import { CONSULTING_PRODUCTS, isConsultingProductId } from "../../../../lib/consulting-products";
+import { consultingQuery } from "../../../../lib/consulting-db";
 
 export const runtime = "nodejs";
 type CreatedOrder = { id: string };
