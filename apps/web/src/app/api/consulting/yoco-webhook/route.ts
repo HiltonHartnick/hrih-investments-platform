@@ -1,9 +1,20 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseRequest } from "@/lib/consulting-supabase";
+import { consultingQuery } from "@/lib/consulting-db";
 
 export const runtime = "nodejs";
-type YocoEvent = { type?: string; payload?: { metadata?: { checkoutId?: string }; id?: string } };
+type YocoEvent = {
+  id?: string;
+  type?: string;
+  payload?: {
+    id?: string;
+    amount?: number;
+    currency?: string;
+    status?: string;
+    mode?: string;
+    metadata?: { checkoutId?: string; orderId?: string };
+  };
+};
 
 function validSignature(rawBody: string, request: NextRequest, secret: string): boolean {
   const id = request.headers.get("webhook-id");
@@ -36,16 +47,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid event payload." }, { status: 400 });
   }
   const eventId = request.headers.get("webhook-id");
-  const checkoutId = event.payload?.metadata?.checkoutId ??
-    (event.type === "checkout.expired" ? event.payload?.id : undefined);
-  if (!eventId || !event.type || !checkoutId) return NextResponse.json({ received: true, ignored: true });
-  if (!["payment.succeeded", "payment.failed", "checkout.expired"].includes(event.type)) {
+  const checkoutId = event.payload?.metadata?.checkoutId;
+  const supportedEvents = ["payment.succeeded", "payment.failed", "refund.succeeded", "refund.failed"];
+  if (!eventId || !event.type || !supportedEvents.includes(event.type)) {
     return NextResponse.json({ received: true, ignored: true });
   }
+  if (!checkoutId) return NextResponse.json({ error: "Webhook is missing checkout metadata." }, { status: 400 });
 
   try {
-    const [order] = await supabaseRequest<Array<{ amount_cents: number; currency: string }>>(
-      "consulting_orders?select=amount_cents,currency&yoco_checkout_id=eq." + encodeURIComponent(checkoutId) + "&limit=1",
+    const [order] = await consultingQuery<{ id: string; amount_cents: number; currency: string }>(
+      "SELECT id, amount_cents, currency FROM hrih_consulting.orders WHERE yoco_checkout_id = $1 LIMIT 1",
+      [checkoutId],
     );
     if (!order) return NextResponse.json({ received: true, ignored: true });
 
@@ -56,20 +68,23 @@ export async function POST(request: NextRequest) {
         headers: { Authorization: "Bearer " + secretKey }, cache: "no-store",
       });
       if (!verifyResponse.ok) return NextResponse.json({ error: "Could not verify checkout with Yoco." }, { status: 503 });
-      const checkout = await verifyResponse.json() as { id?: string; status?: string; amount?: number; currency?: string; paymentId?: string | null; processingMode?: string };
-      const payment = event.payload as { amount?: number; currency?: string; status?: string; mode?: string };
-      if (checkout.id !== checkoutId || checkout.status !== "completed" || !checkout.paymentId ||
+      const checkout = await verifyResponse.json() as {
+        id?: string; status?: string; amount?: number; currency?: string; metadata?: { orderId?: string };
+      };
+      const payment = event.payload;
+      if (checkout.id !== checkoutId || checkout.status !== "completed" ||
           checkout.amount !== order.amount_cents || checkout.currency !== order.currency ||
-          payment.amount !== order.amount_cents || payment.currency !== order.currency || payment.status !== "succeeded" ||
-          (checkout.processingMode && payment.mode !== checkout.processingMode)) {
+          checkout.metadata?.orderId !== order.id ||
+          payment?.amount !== order.amount_cents || payment.currency !== order.currency ||
+          payment.status !== "succeeded") {
         return NextResponse.json({ error: "Checkout details do not match the order." }, { status: 409 });
       }
     }
 
-    await supabaseRequest("rpc/apply_yoco_consulting_event", {
-      method: "POST",
-      body: JSON.stringify({ p_event_id: eventId, p_checkout_id: checkoutId, p_event_type: event.type, p_payload: event }),
-    });
+    await consultingQuery(
+      "SELECT hrih_consulting.apply_yoco_event($1, $2, $3, $4::jsonb)",
+      [eventId, checkoutId, event.type, JSON.stringify(event)],
+    );
     return NextResponse.json({ received: true });
   } catch (error) {
     console.error("Yoco webhook processing failed", error);
