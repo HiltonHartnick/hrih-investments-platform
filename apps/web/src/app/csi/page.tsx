@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Corporate Social Investment | HRIH Investments",
+  title: "Corporate Social Investment",
   description: "HRIH Investments CSI initiatives supporting indigenous heritage, community knowledge, education and locally directed enterprise development."
 };
 
