@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { CONSULTING_PRODUCTS, isConsultingProductId } from "@/lib/consulting-products";
-import { consultingQuery } from "@/lib/consulting-db";
+import { CONSULTING_PRODUCTS, isConsultingProductId } from "../../../../../../lib/consulting-products";
+import { consultingQuery } from "../../../../../../lib/consulting-db";
 
 export const runtime = "nodejs";
 type Order = { product_id: string; status: string; download_token_hash: string };
