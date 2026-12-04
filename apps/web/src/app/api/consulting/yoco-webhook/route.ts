@@ -56,8 +56,11 @@ export async function POST(request: NextRequest) {
         headers: { Authorization: "Bearer " + secretKey }, cache: "no-store",
       });
       if (!verifyResponse.ok) return NextResponse.json({ error: "Could not verify checkout with Yoco." }, { status: 503 });
-      const checkout = await verifyResponse.json() as { id?: string; amount?: number; currency?: string };
-      if (checkout.id !== checkoutId || checkout.amount !== order.amount_cents || checkout.currency !== order.currency) {
+      const checkout = await verifyResponse.json() as { id?: string; status?: string; amount?: number; currency?: string; paymentId?: string | null };
+      const payment = event.payload as { amount?: number; currency?: string; status?: string; mode?: string };
+      if (checkout.id !== checkoutId || checkout.status !== "completed" || !checkout.paymentId ||
+          checkout.amount !== order.amount_cents || checkout.currency !== order.currency ||
+          payment.amount !== order.amount_cents || payment.currency !== order.currency || payment.status !== "succeeded") {
         return NextResponse.json({ error: "Checkout details do not match the order." }, { status: 409 });
       }
     }
