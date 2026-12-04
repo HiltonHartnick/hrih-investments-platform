@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BuyProductButton } from "./BuyProductButton";
 
 const contactEmail = "info@hrihinvestments.net.za";
 const personalEmail = "hiltonhartnick@gmail.com";
@@ -8,9 +9,6 @@ const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
 const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
-const productEnquiryHref = (product: string) =>
-  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
-
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
   description:
@@ -28,12 +26,12 @@ const services = [
 ];
 
 const pdfProducts = [
-  { title: "SME Business Toolkit", price: "R249", description: "A practical collection of guidance and working resources to help small businesses organise planning, finances and day-to-day administration.", featured: true },
-  { title: "Business Plan Builder", price: "R149", description: "A guided business-plan template to help entrepreneurs structure their idea, market, operations and financial assumptions." },
-  { title: "12-Month Cash-Flow Planner", price: "R149", description: "A straightforward monthly cash-flow planning template for forecasting receipts, payments and funding needs." },
-  { title: "Financial Statements Template Pack", price: "R199", description: "Illustrative profit-and-loss and balance-sheet templates for management and learning purposes; not audited financial statements." },
-  { title: "Tender Readiness Toolkit", price: "R249", description: "A practical preparation checklist and document-organising guide for businesses pursuing tender opportunities." },
-  { title: "Business Administration Pack", price: "R199", description: "Useful business administration checklists, record-keeping prompts and organisational templates." },
+  { id: "sme-business-toolkit", title: "SME Business Toolkit", price: "R249", description: "A practical collection of guidance and working resources to help small businesses organise planning, finances and day-to-day administration.", featured: true },
+  { id: "business-plan-builder", title: "Business Plan Builder", price: "R149", description: "A guided business-plan template to help entrepreneurs structure their idea, market, operations and financial assumptions." },
+  { id: "cash-flow-planner", title: "12-Month Cash-Flow Planner", price: "R149", description: "A straightforward monthly cash-flow planning template for forecasting receipts, payments and funding needs." },
+  { id: "financial-statements-pack", title: "Financial Statements Template Pack", price: "R199", description: "Illustrative profit-and-loss and balance-sheet templates for management and learning purposes; not audited financial statements." },
+  { id: "tender-readiness-toolkit", title: "Tender Readiness Toolkit", price: "R249", description: "A practical preparation checklist and document-organising guide for businesses pursuing tender opportunities." },
+  { id: "business-administration-pack", title: "Business Administration Pack", price: "R199", description: "Useful business administration checklists, record-keeping prompts and organisational templates." },
 ];
 
 export default function BusinessConsultingPage() {
@@ -111,7 +109,7 @@ export default function BusinessConsultingPage() {
           <div className="section-heading">
             <div className="eyebrow">HRIH digital resources</div>
             <h2>Practical tools for business owners.</h2>
-            <p>Downloadable PDF guides and templates designed to help entrepreneurs plan, organise and manage their businesses. Prices shown are proposed launch prices.</p>
+            <p>Downloadable PDF guides and templates designed to help entrepreneurs plan, organise and manage their businesses. Prices shown are proposed launch prices and checkout is currently in controlled testing.</p>
           </div>
           <div className="products-grid">
             {pdfProducts.map((product, index) => (
@@ -126,12 +124,11 @@ export default function BusinessConsultingPage() {
                   <strong>{product.price}</strong>
                   <span>Proposed price</span>
                 </div>
-                <div className="product-status">In preparation · Not yet available for purchase</div>
-                <a className="button button-outline product-interest" href={productEnquiryHref(product.title)}>Register your interest</a>
+                <BuyProductButton productId={product.id} />
               </article>
             ))}
           </div>
-          <p className="products-note">Product prices are indicative proposed prices and may be confirmed before release. Registering interest does not place an order or create a payment obligation. Final PDFs and secure checkout will be provided once each product is ready.</p>
+          <p className="products-note">Prices are proposed launch prices and will be confirmed before live sales. Secure checkout and PDF delivery will be enabled only after payment, webhook and private-storage testing is complete.</p>
         </div>
       </section>
 

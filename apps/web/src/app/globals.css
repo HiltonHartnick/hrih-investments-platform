@@ -97,3 +97,20 @@ h2 { font-size:clamp(30px,4vw,43px); margin:12px 0; letter-spacing:-.03em; }
 .products-note { margin:24px 0 0; max-width:900px; color:var(--muted); font-size:12px; line-height:1.7; }
 @media (max-width:900px) { .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .products-grid { grid-template-columns:1fr; } .product-card { min-height:300px; } }
+
+
+/* Consulting digital-product checkout */
+.product-buy-form { display: grid; gap: 10px; margin-top: 14px; }
+.product-buy-form input {
+  width: 100%; min-width: 0; border: 1px solid rgba(201,168,76,.42);
+  border-radius: 8px; background: rgba(4,10,18,.78); color: #f5f2e9;
+  padding: 12px 13px; font: inherit;
+}
+.product-buy-form input:focus { outline: 2px solid #c9a84c; outline-offset: 2px; }
+.product-buy-form button:disabled { opacity: .65; cursor: wait; }
+.checkout-help { margin: 0; color: #aeb8c6; font-size: .82rem; }
+.checkout-error { margin: 0; color: #ffb4a9; font-size: .9rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
