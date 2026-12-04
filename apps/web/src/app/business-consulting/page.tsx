@@ -9,9 +9,6 @@ const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
 const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
-const productEnquiryHref = (product: string) =>
-  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
-
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
   description:
