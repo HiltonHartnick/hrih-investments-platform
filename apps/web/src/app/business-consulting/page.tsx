@@ -21,7 +21,7 @@ const services = [
   ["Bookkeeping", "Organised financial records and dependable bookkeeping support for small and growing businesses."],
   ["Financial management", "Management information, cash-flow visibility, budgeting support and financial administration."],
   ["Business administration", "Administrative and secretarial support to help keep essential business processes organised."],
-  ["Tax and compliance support", "Assistance coordinating tax administration, supporting records and relevant compliance processes."],
+  ["Compliance administration", "Help organising supporting records and coordinating with the client’s appropriately registered tax or statutory professionals where required."],
   ["Marketing and digital marketing", "Practical marketing planning and digital support to help businesses reach more customers."],
 ];
 
@@ -154,7 +154,7 @@ export default function BusinessConsultingPage() {
         </div>
         <div className="container" style={{ marginTop: 14 }}>
           HRIH Investments is not VAT registered. Services are provided subject to an agreed scope and written engagement.
-          Tax and statutory submissions are subject to the required client information, supporting documents and applicable authorisations.
+          Any tax or statutory submission is undertaken only where legally permitted and appropriately authorised; otherwise, HRIH coordinates with the client’s registered practitioner.
           HRIH does not provide audit or assurance services or regulated financial product advice.
         </div>
       </footer>
