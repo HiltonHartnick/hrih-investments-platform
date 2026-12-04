@@ -35,8 +35,10 @@ export default function BusinessConsultingPage() {
             <span>BUSINESS SUPPORT • MANAGEMENT • GROWTH</span>
           </a>
           <nav className="nav-links" aria-label="Main navigation">
+            <a href="/">Home</a>
             <a href="#services">Services</a>
             <a href="#approach">How we work</a>
+            <a href="/csi">CSI initiatives</a>
             <a href="#contact">Contact</a>
           </nav>
           <a className="button button-outline" href={enquiryHref}>Request a consultation</a>
