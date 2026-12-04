@@ -9,7 +9,8 @@ const services = [
   ["Management consulting", "Practical guidance for business planning, operational improvement and informed management decisions."],
   ["Bookkeeping", "Structured financial records and dependable bookkeeping support for small and growing businesses."],
   ["Financial management support", "Cash-flow visibility, budgeting, management information and financial administration."],
-  ["Business administration", "Secretarial, administrative and organisational support for everyday business operations."],
+  ["Business administration", "Administrative and organisational support for everyday business operations."],
+  ["Secretarial services", "Professional meeting, correspondence and secretarial support within an agreed scope."],
   ["Marketing and digital marketing", "Marketing planning and digital support to help businesses communicate and grow."]
 ];
 
