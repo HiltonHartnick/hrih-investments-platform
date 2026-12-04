@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     const base = siteUrl.replace(/\/$/, "");
     const checkoutResponse = await fetch("https://payments.yoco.com/api/checkouts", {
       method: "POST",
-      headers: { Authorization: "Bearer " + secretKey, "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + secretKey, "Content-Type": "application/json", "Idempotency-Key": orderId },
       body: JSON.stringify({
         amount: product.amountCents,
         currency: "ZAR",
@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
         cancelUrl: base + "/business-consulting?payment=cancelled",
         failureUrl: base + "/business-consulting?payment=failed",
         metadata: { orderId, productId: input.productId },
+        externalId: orderId,
       }),
       cache: "no-store",
     });
