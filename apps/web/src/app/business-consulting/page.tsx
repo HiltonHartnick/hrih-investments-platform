@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+
+const contactEmail = "info@hrihinvestments.net.za";
+const personalEmail = "hiltonhartnick@gmail.com";
+const whatsappHref = "https://wa.me/27610776410?text=" + encodeURIComponent("Good day HRIH Investments, I would like to enquire about your business consulting and bookkeeping services.");
+const subject = encodeURIComponent("Business consultation enquiry");
+const body = encodeURIComponent(
+  "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
+);
+const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
+
+export const metadata: Metadata = {
+  title: "Business Consulting, Bookkeeping & SME Support",
+  description:
+    "Practical business consulting, bookkeeping, financial management and administration support for businesses in Swellendam, the Overberg and Western Cape.",
+  alternates: { canonical: "/business-consulting" },
+};
+
+const services = [
+  ["Management consulting", "Practical guidance to improve business operations, decision-making and performance."],
+  ["Bookkeeping", "Organised financial records and dependable bookkeeping support for small and growing businesses."],
+  ["Financial management", "Management information, cash-flow visibility, budgeting support and financial administration."],
+  ["Business administration", "Administrative support to help keep essential business processes organised."],
+  ["Secretarial services", "Professional correspondence, meeting and secretarial support within an agreed scope."],
+  ["Compliance administration", "Help organising supporting records and coordinating with the client’s appropriately registered tax or statutory professionals where required."],
+  ["Marketing and digital marketing", "Practical marketing planning and digital support to help businesses reach more customers."],
+];
+
+export default function BusinessConsultingPage() {
+  return (
+    <main className="site-shell">
+      <header className="topbar">
+        <div className="container nav">
+          <a className="brand" href="https://hrihinvestments.net.za" aria-label="HRIH Investments home">
+            <strong>HRIH INVESTMENTS</strong>
+            <span>BUSINESS SUPPORT • MANAGEMENT • GROWTH</span>
+          </a>
+          <nav className="nav-links" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#approach">How we work</a>
+            <a href="/csi">CSI initiatives</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a className="button button-outline" href={enquiryHref}>Request a consultation</a>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <div className="eyebrow">Business consulting • Bookkeeping • SME support</div>
+            <h1>Build a better-managed business. <em>Move forward with confidence.</em></h1>
+            <p className="lead">
+              Running a business takes more than a good idea. HRIH Investments helps entrepreneurs
+              and established businesses bring structure to their finances, administration,
+              planning and day-to-day decisions.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-gold" href={enquiryHref}>Request a business consultation</a>
+              <a className="button button-outline" href="#services">Explore our services</a>
+              <a className="button button-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat with HRIH Investments on WhatsApp">WhatsApp us</a>
+            </div>
+          </div>
+          <aside className="hero-note">
+            <div className="eyebrow">Practical support for business owners</div>
+            <div className="big">Clarity.<br />Structure.<br />Momentum.</div>
+            <p>Professional business support designed around the realities of running and growing an SME.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="trust-strip">
+        <div className="container trust-items">
+          <span>Supporting entrepreneurs and established businesses</span>
+          <span>Swellendam • Overberg • Western Cape</span>
+          <span>Practical, client-focused professional services</span>
+        </div>
+      </section>
+
+      <section className="section" id="services">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">What we can help with</div>
+            <h2>Business support under one roof.</h2>
+            <p>Choose the support your business needs now, with room to expand the engagement as your business develops.</p>
+          </div>
+          <div className="services-grid">
+            {services.map(([title, description], index) => (
+              <article className="service-card" key={title}>
+                <div className="index">0{index + 1} / HRIH SERVICES</div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="approach" style={{ background: "#0a111c" }}>
+        <div className="container split">
+          <div>
+            <div className="eyebrow">A straightforward process</div>
+            <h2>Know what needs attention. Decide what comes next.</h2>
+            <p className="lead" style={{ fontSize: 16 }}>
+              We start by understanding your business, identifying the support you need and agreeing
+              on a clear scope of work before services begin.
+            </p>
+            <a className="text-link" href={enquiryHref}>Start a conversation →</a>
+          </div>
+          <div className="feature-panel">
+            <div className="eyebrow">Our approach</div>
+            <ul className="feature-list">
+              <li>Understand your business and immediate priorities.</li>
+              <li>Agree on deliverables, responsibilities and fees.</li>
+              <li>Provide structured support and practical updates.</li>
+              <li>Review progress and identify the next business priorities.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">Getting started</div>
+            <h2>A clear first step.</h2>
+          </div>
+          <div className="steps">
+            <div className="step"><strong>01 / ENQUIRE</strong><h3>Tell us about your business</h3><p>Share a little about your business and the support you are looking for.</p></div>
+            <div className="step"><strong>02 / DISCUSS</strong><h3>Discuss your requirements</h3><p>We clarify the scope, information required, timing and appropriate service arrangement.</p></div>
+            <div className="step"><strong>03 / AGREE</strong><h3>Receive a proposal</h3><p>You receive a clear quotation or service proposal before the engagement proceeds.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="cta" id="contact">
+        <div className="container cta-inner">
+          <div>
+            <div className="eyebrow">Let's talk about your business</div>
+            <h2>Ready for more structure and better business support?</h2>
+            <p>Contact HRIH Investments to discuss your requirements and request a consultation. We will respond to arrange the next step.</p>
+            <p><a className="text-link" href={`mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}`}>{contactEmail}</a><br /><a className="text-link" href={`mailto:${personalEmail}`}>Or email Hilton directly: {personalEmail}</a></p>
+          </div>
+          <a className="button button-gold" href={enquiryHref}>Enquire with HRIH Investments</a>
+        </div>
+      </section>
+
+      <a className="whatsapp-float" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat with HRIH Investments on WhatsApp">WhatsApp</a>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div>© {new Date().getFullYear()} HRIH Investments (Pty) Ltd. All rights reserved.</div>
+          <div>Business consulting • Bookkeeping • Financial management support</div>
+        </div>
+        <div className="container" style={{ marginTop: 14 }}>
+          HRIH Investments is not VAT registered. Services are provided subject to an agreed scope and written engagement.
+          Any tax or statutory submission is undertaken only where legally permitted and appropriately authorised; otherwise, HRIH coordinates with the client’s registered practitioner.
+          HRIH does not provide audit or assurance services or regulated financial product advice.
+        </div>
+      </footer>
+    </main>
+  );
+}
