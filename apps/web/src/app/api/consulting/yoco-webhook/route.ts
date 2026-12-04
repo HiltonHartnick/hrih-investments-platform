@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { consultingQuery } from "@/lib/consulting-db";
+import { consultingQuery } from "../../../../lib/consulting-db";
 
 export const runtime = "nodejs";
 type YocoEvent = {
