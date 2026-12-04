@@ -1,7 +1,11 @@
--- Isolated HRIH Consulting digital-product order ledger.
--- Apply only to a dedicated Consulting Supabase project, never the client/CRM database.
+-- HRIH Consulting isolated order ledger and private digital product files.
+-- Apply only to the dedicated Neon project spring-fog-62507424.
+-- No HRIH client, member, CRM, marketplace or CSI data is stored here.
 
-create table if not exists public.consulting_orders (
+create schema if not exists hrih_consulting;
+revoke all on schema hrih_consulting from public;
+
+create table if not exists hrih_consulting.orders (
   id uuid primary key,
   product_id text not null,
   product_title text not null,
@@ -9,20 +13,24 @@ create table if not exists public.consulting_orders (
   currency text not null check (currency = 'ZAR'),
   customer_email text not null,
   status text not null default 'pending'
-    check (status in ('pending', 'checkout_failed', 'paid', 'failed', 'expired')),
+    check (status in ('pending', 'checkout_failed', 'paid', 'failed', 'expired', 'refunded')),
   yoco_checkout_id text unique,
   download_token_hash text not null,
   paid_at timestamptz,
+  refunded_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
-create index if not exists consulting_orders_created_at_idx
-  on public.consulting_orders (created_at desc);
-create index if not exists consulting_orders_status_idx
-  on public.consulting_orders (status);
+alter table hrih_consulting.orders
+  add column if not exists refunded_at timestamptz;
 
-create table if not exists public.consulting_yoco_events (
+create index if not exists orders_created_at_idx
+  on hrih_consulting.orders (created_at desc);
+create index if not exists orders_status_idx
+  on hrih_consulting.orders (status);
+
+create table if not exists hrih_consulting.yoco_events (
   event_id text primary key,
   checkout_id text not null,
   event_type text not null,
@@ -30,23 +38,27 @@ create table if not exists public.consulting_yoco_events (
   received_at timestamptz not null default now()
 );
 
-alter table public.consulting_orders enable row level security;
-alter table public.consulting_yoco_events enable row level security;
-revoke all on public.consulting_orders from anon, authenticated;
-revoke all on public.consulting_yoco_events from anon, authenticated;
-grant all on public.consulting_orders to service_role;
-grant all on public.consulting_yoco_events to service_role;
+create table if not exists hrih_consulting.product_files (
+  product_id text primary key,
+  file_name text not null,
+  pdf_data bytea not null,
+  updated_at timestamptz not null default now(),
+  check (octet_length(pdf_data) between 8 and 10485760)
+);
 
-create or replace function public.apply_yoco_consulting_event(
+revoke all on all tables in schema hrih_consulting from public;
+
+create or replace function hrih_consulting.apply_yoco_event(
   p_event_id text, p_checkout_id text, p_event_type text, p_payload jsonb
 ) returns jsonb
-language plpgsql security definer set search_path = public, pg_temp
+language plpgsql security definer
+set search_path = hrih_consulting, pg_temp
 as $$
 declare
   inserted_count integer;
   updated_count integer;
 begin
-  insert into public.consulting_yoco_events(event_id, checkout_id, event_type, payload)
+  insert into yoco_events(event_id, checkout_id, event_type, payload)
   values (p_event_id, p_checkout_id, p_event_type, p_payload)
   on conflict (event_id) do nothing;
   get diagnostics inserted_count = row_count;
@@ -55,17 +67,19 @@ begin
   end if;
 
   if p_event_type = 'payment.succeeded' then
-    update public.consulting_orders
+    update orders
       set status = 'paid', paid_at = coalesce(paid_at, now()), updated_at = now()
-      where yoco_checkout_id = p_checkout_id and status in ('pending', 'failed');
+      where yoco_checkout_id = p_checkout_id and status = 'pending';
   elsif p_event_type = 'payment.failed' then
-    update public.consulting_orders
+    update orders
       set status = 'failed', updated_at = now()
       where yoco_checkout_id = p_checkout_id and status = 'pending';
-  elsif p_event_type = 'checkout.expired' then
-    update public.consulting_orders
-      set status = 'expired', updated_at = now()
-      where yoco_checkout_id = p_checkout_id and status = 'pending';
+  elsif p_event_type = 'refund.succeeded' then
+    update orders
+      set status = 'refunded', refunded_at = coalesce(refunded_at, now()), updated_at = now()
+      where yoco_checkout_id = p_checkout_id and status = 'paid';
+  elsif p_event_type in ('refund.failed') then
+    return jsonb_build_object('ok', true, 'recorded', true, 'no_state_change', true);
   else
     return jsonb_build_object('ok', true, 'ignored', true);
   end if;
@@ -74,13 +88,4 @@ begin
 end;
 $$;
 
-revoke all on function public.apply_yoco_consulting_event(text, text, text, jsonb) from public, anon, authenticated;
-grant execute on function public.apply_yoco_consulting_event(text, text, text, jsonb) to service_role;
-
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('hrih-consulting-products', 'hrih-consulting-products', false, 10485760, array['application/pdf'])
-on conflict (id) do update set public = false, file_size_limit = 10485760,
-  allowed_mime_types = array['application/pdf'];
-
--- No storage.objects policies are granted to anon or authenticated.
--- Server-side service-role access creates short-lived signed URLs after paid-order verification.
+revoke all on function hrih_consulting.apply_yoco_event(text, text, text, jsonb) from public;
