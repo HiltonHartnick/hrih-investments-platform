@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { CONSULTING_PRODUCTS, isConsultingProductId } from "@/lib/consulting-products";
-import { supabaseRequest } from "@/lib/consulting-supabase";
+import { consultingQuery } from "@/lib/consulting-db";
 
 export const runtime = "nodejs";
 type CreatedOrder = { id: string };
@@ -27,17 +27,14 @@ export async function POST(request: NextRequest) {
   const downloadToken = randomBytes(32).toString("base64url");
   const tokenHash = createHash("sha256").update(downloadToken).digest("hex");
   try {
-    const [order] = await supabaseRequest<CreatedOrder[]>("consulting_orders", {
-      method: "POST",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify([{
-        id: orderId, product_id: input.productId, product_title: product.title,
-        amount_cents: product.amountCents, currency: "ZAR",
-        customer_email: input.email.trim().toLowerCase(),
-        download_token_hash: tokenHash, status: "pending",
-      }]),
-    });
-    if (!order?.id) throw new Error("Order record was not created.");
+    const rows = await consultingQuery<CreatedOrder>(
+      `INSERT INTO hrih_consulting.orders
+       (id, product_id, product_title, amount_cents, currency, customer_email, download_token_hash, status)
+       VALUES ($1, $2, $3, $4, 'ZAR', $5, $6, 'pending')
+       RETURNING id`,
+      [orderId, input.productId, product.title, product.amountCents, input.email.trim().toLowerCase(), tokenHash],
+    );
+    if (!rows[0]?.id) throw new Error("Order record was not created.");
 
     const base = siteUrl.replace(/\/$/, "");
     const checkoutResponse = await fetch("https://payments.yoco.com/api/checkouts", {
@@ -56,9 +53,10 @@ export async function POST(request: NextRequest) {
     });
     if (!checkoutResponse.ok) {
       const detail = await checkoutResponse.text();
-      await supabaseRequest("consulting_orders?id=eq." + orderId, {
-        method: "PATCH", body: JSON.stringify({ status: "checkout_failed" }),
-      });
+      await consultingQuery(
+        "UPDATE hrih_consulting.orders SET status = 'checkout_failed', updated_at = now() WHERE id = $1",
+        [orderId],
+      );
       console.error("Yoco checkout rejected request", checkoutResponse.status, detail.slice(0, 250));
       return NextResponse.json({ error: "Yoco could not start checkout. Please try again later." }, { status: 502 });
     }
@@ -66,9 +64,10 @@ export async function POST(request: NextRequest) {
     if (!checkout.id || !checkout.redirectUrl || !checkout.redirectUrl.startsWith("https://")) {
       throw new Error("Yoco returned an invalid checkout response.");
     }
-    await supabaseRequest("consulting_orders?id=eq." + orderId, {
-      method: "PATCH", body: JSON.stringify({ yoco_checkout_id: checkout.id }),
-    });
+    await consultingQuery(
+      "UPDATE hrih_consulting.orders SET yoco_checkout_id = $1, updated_at = now() WHERE id = $2",
+      [checkout.id, orderId],
+    );
     return NextResponse.json({ redirectUrl: checkout.redirectUrl }, { status: 201 });
   } catch (error) {
     console.error("Consulting checkout initialization failed", error);
