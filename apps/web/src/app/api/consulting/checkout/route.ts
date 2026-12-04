@@ -9,8 +9,8 @@ type YocoCheckout = { id?: string; redirectUrl?: string };
 
 export async function POST(request: NextRequest) {
   const secretKey = process.env.YOCO_SECRET_KEY;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!secretKey || !siteUrl) return NextResponse.json({ error: "Online checkout is not configured yet." }, { status: 503 });
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://consulting.hrihinvestments.net.za";
+  if (!secretKey) return NextResponse.json({ error: "Online checkout is not configured yet." }, { status: 503 });
 
   let input: { productId?: unknown; email?: unknown };
   try { input = await request.json(); } catch {
