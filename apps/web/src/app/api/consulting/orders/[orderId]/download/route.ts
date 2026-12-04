@@ -1,10 +1,17 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { CONSULTING_PRODUCTS, isConsultingProductId } from "@/lib/consulting-products";
-import { getConsultingSupabaseConfig, supabaseRequest, supabaseStorageRequest } from "@/lib/consulting-supabase";
+import { consultingQuery } from "@/lib/consulting-db";
 
 export const runtime = "nodejs";
 type Order = { product_id: string; status: string; download_token_hash: string };
+type ProductFile = { file_name: string; pdf_data: string | Uint8Array };
+
+function asPdfBuffer(value: string | Uint8Array): Buffer {
+  if (value instanceof Uint8Array) return Buffer.from(value);
+  if (value.startsWith("\\x")) return Buffer.from(value.slice(2), "hex");
+  throw new Error("Stored product PDF has an unsupported database representation.");
+}
 
 export async function GET(request: NextRequest, context: { params: Promise<{ orderId: string }> }) {
   const { orderId } = await context.params;
@@ -13,8 +20,9 @@ export async function GET(request: NextRequest, context: { params: Promise<{ ord
     return NextResponse.json({ error: "Invalid download link." }, { status: 400 });
   }
   try {
-    const [order] = await supabaseRequest<Order[]>(
-      "consulting_orders?select=product_id,status,download_token_hash&id=eq." + encodeURIComponent(orderId) + "&limit=1",
+    const [order] = await consultingQuery<Order>(
+      "SELECT product_id, status, download_token_hash FROM hrih_consulting.orders WHERE id = $1 LIMIT 1",
+      [orderId],
     );
     if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
     const supplied = createHash("sha256").update(token).digest();
@@ -25,15 +33,25 @@ export async function GET(request: NextRequest, context: { params: Promise<{ ord
     if (order.status !== "paid") return NextResponse.json({ error: "Payment is not yet confirmed. Refresh this page shortly." }, { status: 409 });
     if (!isConsultingProductId(order.product_id)) return NextResponse.json({ error: "Product file is not configured." }, { status: 500 });
 
-    const objectPath = CONSULTING_PRODUCTS[order.product_id].objectPath;
-    const signed = await supabaseStorageRequest<{ signedURL?: string }>(
-      "object/sign/hrih-consulting-products/" + objectPath.split("/").map(encodeURIComponent).join("/"),
-      { method: "POST", body: JSON.stringify({ expiresIn: 300 }) },
+    const [file] = await consultingQuery<ProductFile>(
+      "SELECT file_name, pdf_data FROM hrih_consulting.product_files WHERE product_id = $1 LIMIT 1",
+      [order.product_id],
     );
-    if (!signed.signedURL) throw new Error("Private storage did not return a signed URL.");
-    const { url } = getConsultingSupabaseConfig();
-    const target = signed.signedURL.startsWith("http") ? signed.signedURL : url + "/storage/v1" + signed.signedURL;
-    return NextResponse.redirect(target);
+    if (!file) return NextResponse.json({ error: "This product file is not yet available. Please contact HRIH Investments." }, { status: 503 });
+    const pdf = asPdfBuffer(file.pdf_data);
+    if (pdf.length < 8 || pdf.subarray(0, 5).toString("ascii") !== "%PDF-") {
+      throw new Error("Stored product file is not a valid PDF.");
+    }
+    return new NextResponse(pdf, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": "attachment; filename=\"" + file.file_name.replace(/[^a-zA-Z0-9._-]/g, "_") + "\"",
+        "Content-Length": String(pdf.length),
+        "Cache-Control": "private, no-store, max-age=0",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   } catch (error) {
     console.error("Consulting secure product delivery failed", error);
     return NextResponse.json({ error: "Secure delivery is temporarily unavailable." }, { status: 503 });
