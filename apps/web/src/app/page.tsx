@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HRIH Investments | Business Consulting, Bookkeeping & Community Impact",
+  title: "Business Consulting, Bookkeeping & Community Impact",
   description: "HRIH Investments provides practical business consulting, bookkeeping, financial management support and administration, alongside community and heritage initiatives."
 };
 
