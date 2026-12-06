@@ -24,6 +24,16 @@ type ConsultingOrder = {
   yoco_checkout_id: string | null;
 };
 
+type YocoEventApplyResult = {
+  ok?: boolean;
+  duplicate?: boolean;
+  ignored?: boolean;
+  event_id_conflict?: boolean;
+  state_conflict?: boolean;
+  no_state_change?: boolean;
+  requires_provider_verification?: boolean;
+};
+
 function validSignature(rawBody: string, request: NextRequest, secret: string): boolean {
   const id = request.headers.get("webhook-id");
   const timestamp = request.headers.get("webhook-timestamp");
@@ -74,9 +84,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true, ignored: true });
   }
 
-  // The checkout request stores our own orderId in metadata. The Yoco checkout
-  // ID is persisted after checkout creation; it is not available when metadata
-  // is first submitted, so it must be resolved from the order record here.
   const orderId = event.payload?.metadata?.orderId;
   if (!orderId || !/^[0-9a-f-]{36}$/i.test(orderId)) {
     return NextResponse.json({ error: "Webhook is missing valid order metadata." }, { status: 400 });
@@ -139,11 +146,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Payment failure details do not match the event." }, { status: 409 });
     }
 
-    await consultingQuery(
-      "SELECT hrih_consulting.apply_yoco_event($1, $2, $3, $4::jsonb)",
+    const [applied] = await consultingQuery<{ result: YocoEventApplyResult }>(
+      "SELECT hrih_consulting.apply_yoco_event($1, $2, $3, $4::jsonb) AS result",
       [eventId, checkoutId, event.type, JSON.stringify(event)],
     );
-    return NextResponse.json({ received: true });
+    if (!applied?.result) {
+      throw new Error("Yoco event processing returned no database result.");
+    }
+    if (applied.result.event_id_conflict) {
+      return NextResponse.json({ error: "Webhook event identifier conflicts with an earlier event." }, { status: 409 });
+    }
+    if (applied.result.state_conflict) {
+      return NextResponse.json({ error: "Order state conflicts with this payment event." }, { status: 409 });
+    }
+    return NextResponse.json({
+      received: true,
+      duplicate: applied.result.duplicate === true,
+      requiresProviderVerification: applied.result.requires_provider_verification === true,
+    });
   } catch (error) {
     console.error("Yoco webhook processing failed", error);
     return NextResponse.json({ error: "Webhook processing failed." }, { status: 503 });
