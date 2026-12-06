@@ -17,6 +17,8 @@ DECLARE
   v_order_status text;
   v_inserted_count integer;
   v_updated_count integer := 0;
+  v_existing_checkout_id text;
+  v_existing_event_type text;
 BEGIN
   IF p_event_id IS NULL OR length(trim(p_event_id)) = 0
      OR p_checkout_id IS NULL OR length(trim(p_checkout_id)) = 0
@@ -25,8 +27,6 @@ BEGIN
     RAISE EXCEPTION 'Yoco event arguments must not be empty';
   END IF;
 
-  -- Resolve and lock the exact order before persisting the event. Unknown or
-  -- mismatched checkout references must not poison the idempotency ledger.
   SELECT id, status
     INTO v_order_id, v_order_status
     FROM orders
@@ -43,13 +43,22 @@ BEGIN
 
   GET DIAGNOSTICS v_inserted_count = ROW_COUNT;
   IF v_inserted_count = 0 THEN
+    SELECT checkout_id, event_type
+      INTO v_existing_checkout_id, v_existing_event_type
+      FROM yoco_events
+     WHERE event_id = p_event_id;
+
+    IF v_existing_checkout_id IS DISTINCT FROM p_checkout_id
+       OR v_existing_event_type IS DISTINCT FROM p_event_type THEN
+      RETURN jsonb_build_object('ok', false, 'event_id_conflict', true);
+    END IF;
     RETURN jsonb_build_object('ok', true, 'duplicate', true);
   END IF;
 
-  -- Only payment.succeeded reaches this function after the application has
-  -- independently fetched the checkout from Yoco and matched ID, order,
-  -- amount, currency and completed status. Other event types are audit-only
-  -- until their own provider-side verification is implemented.
+  -- The application changes state only for payment.succeeded after independently
+  -- retrieving the checkout from Yoco and matching its ID, order, amount,
+  -- currency and completed status. Other event types remain audit-only until
+  -- their own provider-side verification has been implemented.
   IF p_event_type = 'payment.succeeded' THEN
     IF v_order_status = 'pending' THEN
       UPDATE orders
@@ -68,7 +77,6 @@ BEGIN
         'current_status', v_order_status
       );
     END IF;
-
     RETURN jsonb_build_object('ok', true, 'recorded', true, 'updated', v_updated_count);
   END IF;
 
