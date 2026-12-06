@@ -49,7 +49,9 @@ export async function GET(request: NextRequest, context: { params: Promise<{ ord
         "Content-Disposition": "attachment; filename=\"" + file.file_name.replace(/[^a-zA-Z0-9._-]/g, "_") + "\"",
         "Content-Length": String(pdf.length),
         "Cache-Control": "private, no-store, max-age=0",
+        "Referrer-Policy": "no-referrer",
         "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
       },
     });
   } catch (error) {
