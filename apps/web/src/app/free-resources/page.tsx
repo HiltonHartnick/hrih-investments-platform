@@ -28,15 +28,15 @@ const resources = [
 ];
 
 export const metadata: Metadata = {
-  title: "Free SME Business Toolkit & Templates",
+  title: "Free SME Business Toolkit & Templates | HRIH Investments",
   description:
-    "Download free small-business cash-flow, bookkeeping and business-readiness templates from HRIH Investments. Practical resources for South African entrepreneurs and SMEs.",
-  alternates: { canonical: "/free-resources" },
+    "Free SME cash-flow, business-plan and bookkeeping templates, including editable CSV downloads and an SME toolkit request link.",
+  alternates: { canonical: "https://consulting.hrihinvestments.net.za/free-resources" },
   openGraph: {
-    title: "Free SME Business Tools & Templates | HRIH Investments",
+    title: "Free SME Business Toolkit & Templates | HRIH Investments",
     description:
-      "Free practical cash-flow, bookkeeping and business-readiness resources for South African small businesses.",
-    url: "https://hrihinvestments.net.za/free-resources",
+      "Free SME cash-flow, business-plan and bookkeeping templates, including editable CSV downloads and an SME toolkit request link.",
+    url: "https://consulting.hrihinvestments.net.za/free-resources",
     type: "website",
   },
 };
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     question: "Is the HRIH SME Business Toolkit free?",
-    answer: "Yes. The toolkit is offered at no charge. While direct public downloads are being prepared, visitors can request access using the contact link on this page.",
+    answer: "Yes. The toolkit is offered at no charge. The three starter CSV templates can be downloaded directly; request the full Word and Excel bundle by email while direct downloads are being prepared.",
   },
   {
     question: "Which applications can open the templates?",
@@ -103,7 +103,7 @@ export default function FreeResourcesPage() {
           <aside className="hero-note">
             <div className="eyebrow">Open resource library</div>
             <div className="big">Plan.<br />Organise.<br />Grow.</div>
-            <p>No sign-up is required to access these starter resources. Download and adapt them to your business.</p>
+            <p>The three starter CSV templates are available without registration. Request the full SME toolkit by email while direct downloads are being prepared.</p>
           </aside>
         </div>
       </section>
