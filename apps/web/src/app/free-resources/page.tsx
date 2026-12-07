@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+
+const resources = [
+  {
+    number: "01",
+    title: "12-month cash-flow planner",
+    description: "A simple spreadsheet-ready template to forecast monthly money coming in, money going out and the cash position you expect to carry forward.",
+    href: "/resources/hrih-12-month-cash-flow-planner.csv",
+    label: "Download cash-flow planner",
+    format: "CSV spreadsheet",
+  },
+  {
+    number: "02",
+    title: "Monthly bookkeeping close checklist",
+    description: "A practical month-end checklist covering source documents, bank reconciliations, customer and supplier balances, payroll records and management review.",
+    href: "/resources/hrih-monthly-bookkeeping-checklist.csv",
+    label: "Download bookkeeping checklist",
+    format: "CSV checklist",
+  },
+  {
+    number: "03",
+    title: "New business readiness checklist",
+    description: "A structured starting point for organising your business model, customers, pricing, operations, records and compliance responsibilities.",
+    href: "/resources/hrih-new-business-readiness-checklist.csv",
+    label: "Download business checklist",
+    format: "CSV checklist",
+  },
+];
+
+export const metadata: Metadata = {
+  title: "Free SME Business Tools & Templates",
+  description:
+    "Download free small-business cash-flow, bookkeeping and business-readiness templates from HRIH Investments. Practical resources for South African entrepreneurs and SMEs.",
+  alternates: { canonical: "/free-resources" },
+  openGraph: {
+    title: "Free SME Business Tools & Templates | HRIH Investments",
+    description:
+      "Free practical cash-flow, bookkeeping and business-readiness resources for South African small businesses.",
+    url: "https://hrihinvestments.net.za/free-resources",
+    type: "website",
+  },
+};
+
+export default function FreeResourcesPage() {
+  return (
+    <main className="site-shell">
+      <header className="topbar">
+        <div className="container nav">
+          <a className="brand" href="https://hrihinvestments.net.za" aria-label="HRIH Investments home">
+            <strong>HRIH INVESTMENTS</strong>
+            <span>BUSINESS SUPPORT • MANAGEMENT • GROWTH</span>
+          </a>
+          <nav className="nav-links" aria-label="Main navigation">
+            <a href="/business-consulting#services">Services</a>
+            <a href="/free-resources" aria-current="page">Free resources</a>
+            <a href="/business-consulting#contact">Contact</a>
+          </nav>
+          <a className="button button-outline" href="/business-consulting#contact">Request a consultation</a>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <div className="eyebrow">HRIH SME resource library</div>
+            <h1>Useful business tools. <em>Free to get started.</em></h1>
+            <p className="lead">
+              Good business decisions start with organised information. Use these practical,
+              editable templates to bring more structure to your cash flow, bookkeeping and
+              business planning.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-gold" href="#downloads">Explore free downloads</a>
+              <a className="button button-outline" href="/business-consulting#contact">Talk to a consultant</a>
+            </div>
+          </div>
+          <aside className="hero-note">
+            <div className="eyebrow">Open resource library</div>
+            <div className="big">Plan.<br />Organise.<br />Grow.</div>
+            <p>No sign-up is required to access these starter resources. Download and adapt them to your business.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section" id="downloads">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">Free downloads</div>
+            <h2>Start with the fundamentals.</h2>
+            <p>Each resource is an editable CSV file that opens in Microsoft Excel, Google Sheets and compatible spreadsheet applications.</p>
+          </div>
+          <div className="products-grid">
+            {resources.map((resource) => (
+              <article className="product-card" key={resource.number}>
+                <div className="product-topline">
+                  <span className="index">FREE RESOURCE / {resource.number}</span>
+                  <span className="product-tag">Free</span>
+                </div>
+                <h3>{resource.title}</h3>
+                <p>{resource.description}</p>
+                <div className="product-price">
+                  <strong>R0</strong>
+                  <span>{resource.format}</span>
+                </div>
+                <a className="button button-gold product-interest" href={resource.href} download>{resource.label}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#0a111c" }}>
+        <div className="container split">
+          <div>
+            <div className="eyebrow">A useful starting point, not a substitute for advice</div>
+            <h2>Make the numbers and next steps easier to see.</h2>
+            <p className="lead" style={{ fontSize: 16 }}>
+              These templates are general educational tools. Adapt them to your circumstances
+              and verify tax, legal, payroll and regulatory obligations with the appropriate
+              qualified professional.
+            </p>
+          </div>
+          <div className="feature-panel">
+            <div className="eyebrow">Need help applying them?</div>
+            <ul className="feature-list">
+              <li>Bookkeeping and monthly financial record support.</li>
+              <li>Cash-flow planning and management reporting.</li>
+              <li>Business planning and operational improvement.</li>
+              <li>Administration and compliance coordination.</li>
+            </ul>
+            <a className="text-link" href="/business-consulting#contact">Discuss your business requirements →</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="cta">
+        <div className="container cta-inner">
+          <div>
+            <div className="eyebrow">HRIH Investments</div>
+            <h2>When you are ready for more hands-on support.</h2>
+            <p>We help entrepreneurs and established businesses with practical consulting, bookkeeping and financial management support.</p>
+          </div>
+          <a className="button button-gold" href="/business-consulting#contact">Request a consultation</a>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div>© {new Date().getFullYear()} HRIH Investments (Pty) Ltd. All rights reserved.</div>
+          <div><a href="/business-consulting">Business consulting</a> • <a href="/free-resources">Free SME resources</a></div>
+        </div>
+        <div className="container" style={{ marginTop: 14 }}>
+          General information only; no audit, assurance or regulated financial product advice is provided.
+          HRIH Investments is not VAT registered.
+        </div>
+      </footer>
+    </main>
+  );
+}
