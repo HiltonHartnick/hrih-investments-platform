@@ -42,7 +42,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ ord
     if (pdf.length < 8 || pdf.subarray(0, 5).toString("ascii") !== "%PDF-") {
       throw new Error("Stored product file is not a valid PDF.");
     }
-    return new NextResponse(pdf, {
+    // Copy Buffer bytes into an ArrayBuffer-backed Uint8Array accepted by NextResponse BodyInit.
+    const responseBody = new Uint8Array(pdf.length);
+    responseBody.set(pdf);
+    return new NextResponse(responseBody, {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
