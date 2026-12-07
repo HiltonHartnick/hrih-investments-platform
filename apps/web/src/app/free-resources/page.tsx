@@ -28,7 +28,7 @@ const resources = [
 ];
 
 export const metadata: Metadata = {
-  title: "Free SME Business Tools & Templates",
+  title: "Free SME Business Toolkit & Templates",
   description:
     "Download free small-business cash-flow, bookkeeping and business-readiness templates from HRIH Investments. Practical resources for South African entrepreneurs and SMEs.",
   alternates: { canonical: "/free-resources" },
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
 
 const faq = [
   {
-    question: "Are the HRIH business templates free?",
-    answer: "Yes. The three starter resources on this page can be downloaded at no charge and without registering an account.",
+    question: "Is the HRIH SME Business Toolkit free?",
+    answer: "Yes. The toolkit is offered at no charge. While direct public downloads are being prepared, visitors can request access using the contact link on this page.",
   },
   {
     question: "Which applications can open the templates?",
@@ -52,7 +52,7 @@ const faq = [
   },
   {
     question: "Does the cash-flow planner replace bookkeeping or professional advice?",
-    answer: "No. It is a planning aid only. It does not replace accurate accounting records, tax advice, legal advice or a professional review of your business circumstances.",
+    answer: "No. The toolkit is an educational planning aid. It does not replace accurate accounting records, tax advice, legal advice, assurance or a professional review of your business circumstances.",
   },
 ];
 
@@ -105,6 +105,27 @@ export default function FreeResourcesPage() {
             <div className="big">Plan.<br />Organise.<br />Grow.</div>
             <p>No sign-up is required to access these starter resources. Download and adapt them to your business.</p>
           </aside>
+        </div>
+      </section>
+
+      <section className="section" id="sme-toolkit">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">Featured free toolkit</div>
+            <h2>SME Business Toolkit: plan, manage and understand your numbers.</h2>
+            <p>A practical starter bundle for founders, directors, bookkeepers and business advisers. Separate from HRIH premium paid guides.</p>
+          </div>
+          <div className="feature-panel">
+            <div className="eyebrow">Included in the uploaded toolkit</div>
+            <ul className="feature-list">
+              <li><strong>Cash-flow and business-plan guide:</strong> a 13-week rolling cash-flow sample, monthly cash-flow bridge, modular business-plan template and bookkeeping close guidance.</li>
+              <li><strong>Bookkeeping and financial statements workbook:</strong> Excel tabs for cash flow, income statement and balance sheet, with formulas, charts and a balance check.</li>
+              <li><strong>General ledger and calculations workbook:</strong> journal-entry examples, double-entry checks, account aggregation and profitability ratios.</li>
+            </ul>
+            <p className="products-note">The bundle uses illustrative ZAR sample figures. Replace sample values with verified business records and check tax, payroll and other statutory categories for your circumstances. It is an educational planning toolkit, not an audit, assurance engagement, tax opinion or investment offer.</p>
+            <a className="button button-gold" href="mailto:info@hrihinvestments.net.za?subject=Request%20for%20the%20free%20HRIH%20SME%20Business%20Toolkit">Request the free SME Toolkit</a>
+            <p className="products-note">Direct public file downloads are being prepared; the request link is the interim access route and does not create a payment obligation.</p>
+          </div>
         </div>
       </section>
 
