@@ -41,9 +41,35 @@ export const metadata: Metadata = {
   },
 };
 
+const faq = [
+  {
+    question: "Are the HRIH business templates free?",
+    answer: "Yes. The three starter resources on this page can be downloaded at no charge and without registering an account.",
+  },
+  {
+    question: "Which applications can open the templates?",
+    answer: "The resources are CSV files and can be opened in Microsoft Excel, Google Sheets and other compatible spreadsheet applications.",
+  },
+  {
+    question: "Does the cash-flow planner replace bookkeeping or professional advice?",
+    answer: "No. It is a planning aid only. It does not replace accurate accounting records, tax advice, legal advice or a professional review of your business circumstances.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export default function FreeResourcesPage() {
   return (
     <main className="site-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <header className="topbar">
         <div className="container nav">
           <a className="brand" href="https://hrihinvestments.net.za" aria-label="HRIH Investments home">
@@ -129,6 +155,23 @@ export default function FreeResourcesPage() {
               <li>Administration and compliance coordination.</li>
             </ul>
             <a className="text-link" href="/business-consulting#contact">Discuss your business requirements →</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">Common questions</div>
+            <h2>Free business templates: FAQs.</h2>
+          </div>
+          <div className="services-grid">
+            {faq.map((item) => (
+              <article className="service-card" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
