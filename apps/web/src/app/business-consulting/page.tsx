@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
 const contactEmail = "info@hrihinvestments.net.za";
-const personalEmail = "hiltonhartnick@gmail.com";
 const whatsappHref = "https://wa.me/27610776410?text=" + encodeURIComponent("Good day HRIH Investments, I would like to enquire about your business consulting and bookkeeping services.");
 const subject = encodeURIComponent("Business consultation enquiry");
 const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
-const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
+const enquiryHref = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 const productEnquiryHref = (product: string) =>
-  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
+  `mailto:${contactEmail}?subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
 
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
@@ -178,7 +177,7 @@ export default function BusinessConsultingPage() {
             <div className="eyebrow">Let's talk about your business</div>
             <h2>Ready for more structure and better business support?</h2>
             <p>Contact HRIH Investments to discuss your requirements and request a consultation. We will respond to arrange the next step.</p>
-            <p><a className="text-link" href={`mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}`}>{contactEmail}</a><br /><a className="text-link" href={`mailto:${personalEmail}`}>Or email Hilton directly: {personalEmail}</a></p>
+            <p><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
           </div>
           <a className="button button-gold" href={enquiryHref}>Enquire with HRIH Investments</a>
         </div>
