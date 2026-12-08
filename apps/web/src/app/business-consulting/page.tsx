@@ -11,10 +11,18 @@ const productEnquiryHref = (product: string) =>
   `mailto:${contactEmail}?subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
 
 export const metadata: Metadata = {
-  title: "Business Consulting, Bookkeeping & SME Support",
+  title: "Business Consulting & Bookkeeping | HRIH Investments",
   description:
-    "Practical business consulting, bookkeeping, financial management and administration support for businesses in Swellendam, the Overberg and Western Cape.",
+    "Business consulting, bookkeeping, financial management and administration support for SMEs in Swellendam, the Overberg and Western Cape.",
   alternates: { canonical: "/business-consulting" },
+  openGraph: {
+    title: "Business Consulting & Bookkeeping | HRIH Investments",
+    description:
+      "Practical business consulting, bookkeeping and financial management support for businesses in Swellendam and the Western Cape.",
+    url: "https://www.hrihinvestments.net.za/business-consulting",
+    siteName: "HRIH Investments",
+    type: "website",
+  },
 };
 
 const services = [
@@ -35,9 +43,42 @@ const pdfProducts = [
   { title: "Business Administration Pack", price: "R199", description: "Useful business administration checklists, record-keeping prompts and organisational templates." },
 ];
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "HRIH Investments (Pty) Ltd",
+  url: "https://www.hrihinvestments.net.za/business-consulting",
+  email: contactEmail,
+  telephone: "+27 61 077 6410",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Swellendam",
+    addressRegion: "Western Cape",
+    addressCountry: "ZA",
+  },
+  areaServed: [
+    { "@type": "City", name: "Swellendam" },
+    { "@type": "AdministrativeArea", name: "Overberg" },
+    { "@type": "AdministrativeArea", name: "Western Cape" },
+  ],
+  serviceType: [
+    "Management consulting",
+    "Bookkeeping",
+    "Financial management support",
+    "Business administration",
+    "Marketing support",
+  ],
+};
+
 export default function BusinessConsultingPage() {
   return (
     <main className="site-shell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="topbar">
         <div className="container nav">
           <a className="brand" href="https://hrihinvestments.net.za" aria-label="HRIH Investments home">
