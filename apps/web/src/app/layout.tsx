@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hrihinvestments.net.za"),
+  metadataBase: new URL("https://www.hrihinvestments.net.za"),
   title: {
     default: "HRIH Investments | Business Consulting & Bookkeeping",
     template: "%s | HRIH Investments",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "HRIH Investments | Business Consulting & Bookkeeping",
     description:
       "Build a better-managed business with practical consulting, bookkeeping and financial administration support.",
-    url: "https://hrihinvestments.net.za/business-consulting",
+    url: "https://www.hrihinvestments.net.za/business-consulting",
   },
   robots: { index: true, follow: true },
 };
