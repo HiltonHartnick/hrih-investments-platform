@@ -81,7 +81,7 @@ export default function BusinessConsultingPage() {
       />
       <header className="topbar">
         <div className="container nav">
-          <a className="brand" href="https://hrihinvestments.net.za" aria-label="HRIH Investments home">
+          <a className="brand" href="https://www.hrihinvestments.net.za" aria-label="HRIH Investments home">
             <strong>HRIH INVESTMENTS</strong>
             <span>BUSINESS SUPPORT • MANAGEMENT • GROWTH</span>
           </a>
