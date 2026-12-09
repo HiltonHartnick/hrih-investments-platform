@@ -29,6 +29,7 @@ const services = [
 
 const pdfProducts = [
   { title: "SME Business Toolkit", price: "R249", description: "A practical collection of guidance and working resources to help small businesses organise planning, finances and day-to-day administration.", featured: true },
+  { title: "Make More Money: SME Growth Playbook", price: "R149", description: "A practical 76-page working draft covering customer demand, offer design, pricing, sales, marketing, cash flow, operations, funding readiness and a 90-day growth plan." },
   { title: "Business Plan Builder", price: "R149", description: "A guided business-plan template to help entrepreneurs structure their idea, market, operations and financial assumptions." },
   { title: "12-Month Cash-Flow Planner", price: "R149", description: "A straightforward monthly cash-flow planning template for forecasting receipts, payments and funding needs." },
   { title: "Financial Statements Template Pack", price: "R199", description: "Illustrative profit-and-loss and balance-sheet templates for management and learning purposes; not audited financial statements." },
