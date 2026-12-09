@@ -1,0 +1,13 @@
+Month,Opening cash balance,Expected customer receipts,Other income,Total cash in,Operating expenses,Salaries and wages,Tax and statutory payments,Loan and finance payments,Other cash out,Total cash out,Net cash movement,Closing cash balance,Notes
+Month 1,0,0,0,=C2+D2,0,0,0,0,0,=F2+G2+H2+I2+J2,=E2-K2,=B2+L2,Enter your opening balance and estimates
+Month 2,=M2,0,0,=C3+D3,0,0,0,0,0,=F3+G3+H3+I3+J3,=E3-K3,=B3+L3,
+Month 3,=M3,0,0,=C4+D4,0,0,0,0,0,=F4+G4+H4+I4+J4,=E4-K4,=B4+L4,
+Month 4,=M4,0,0,=C5+D5,0,0,0,0,0,=F5+G5+H5+I5+J5,=E5-K5,=B5+L5,
+Month 5,=M5,0,0,=C6+D6,0,0,0,0,0,=F6+G6+H6+I6+J6,=E6-K6,=B6+L6,
+Month 6,=M6,0,0,=C7+D7,0,0,0,0,0,=F7+G7+H7+I7+J7,=E7-K7,=B7+L7,
+Month 7,=M7,0,0,=C8+D8,0,0,0,0,0,=F8+G8+H8+I8+J8,=E8-K8,=B8+L8,
+Month 8,=M8,0,0,=C9+D9,0,0,0,0,0,=F9+G9+H9+I9+J9,=E9-K9,=B9+L9,
+Month 9,=M9,0,0,=C10+D10,0,0,0,0,0,=F10+G10+H10+I10+J10,=E10-K10,=B10+L10,
+Month 10,=M10,0,0,=C11+D11,0,0,0,0,0,=F11+G11+H11+I11+J11,=E11-K11,=B11+L11,
+Month 11,=M11,0,0,=C12+D12,0,0,0,0,0,=F12+G12+H12+I12+J12,=E12-K12,=B12+L12,
+Month 12,=M12,0,0,=C13+D13,0,0,0,0,0,=F13+G13+H13+I13+J13,=E13-K13,=B13+L13,

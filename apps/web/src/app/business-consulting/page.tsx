@@ -88,6 +88,7 @@ export default function BusinessConsultingPage() {
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#services">Services</a>
             <a href="#pdf-products">PDF products</a>
+            <a href="/free-resources">Free resources</a>
             <a href="#approach">How we work</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -172,6 +173,12 @@ export default function BusinessConsultingPage() {
             ))}
           </div>
           <p className="products-note">Product prices are indicative proposed prices and may be confirmed before release. Registering interest does not place an order or create a payment obligation. Final PDFs and secure checkout will be provided once each product is ready.</p>
+          <div className="feature-panel" style={{ marginTop: 28 }}>
+            <div className="eyebrow">Free SME tools and templates</div>
+            <h3>Get practical help before you buy.</h3>
+            <p>Explore our free cash-flow planner, monthly bookkeeping checklist and new-business readiness checklist. No sign-up required.</p>
+            <a className="text-link" href="/free-resources">Browse free business resources →</a>
+          </div>
         </div>
       </section>
 
