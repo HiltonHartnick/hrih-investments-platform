@@ -37,8 +37,8 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Install locked dependencies
-        run: npm ci
+      - name: Install dependencies including TypeScript build types
+        run: npm install --include=dev
 
       - name: Build membership web app
         run: npm run build --workspace=apps/web
