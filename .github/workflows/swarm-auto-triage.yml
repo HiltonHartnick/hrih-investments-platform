@@ -56,8 +56,25 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${OPENAI_API_KEY:-}" ]; then
-            echo "::error::OPENAI_API_KEY repository secret is missing."
-            exit 1
+            echo "::warning::OPENAI_API_KEY is not configured; creating a deterministic log-based triage report."
+            {
+              echo "# Automated CI failure triage (AI unavailable)"
+              echo
+              echo "The OPENAI_API_KEY secret is not configured. No AI diagnosis or patch proposal was generated."
+              echo "Review the failed workflow logs and repository context below. This report is diagnostic evidence only."
+              echo
+              echo "## Failed workflow logs"
+              cat .swarm-tmp/failed_logs.txt
+              echo
+              echo "## Repository configuration"
+              cat .swarm-tmp/repo_context.txt
+              echo
+              echo "## Required follow-up"
+              echo "- Inspect the first failing command and its complete error output."
+              echo "- Reproduce the failure in a safe branch."
+              echo "- Do not apply production, database, authentication, or RLS changes without review."
+            } > .swarm-tmp/triage_report.md
+            exit 0
           fi
           python3 - <<'PY'
           import json
