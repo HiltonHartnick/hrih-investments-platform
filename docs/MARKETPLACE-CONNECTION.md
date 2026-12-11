@@ -26,7 +26,7 @@ The route returns an explicit unavailable state when either variable is absent o
 
 ## Current data readiness
 
-The membership database currently has no product rows in `public.products`, and no published catalogue items have been confirmed. The catalogue will therefore remain empty until reviewed products are entered and activated through the authorised internal workflow.
+At the latest read-only database check, `public.products` contained 5 active public-tier listings. The separate `hrih_products` table contained 15 records but is protected by a corporate-access policy and is not queried by the public catalogue. The public page therefore uses only the 5 records permitted by the public product policy. Counts can change as listings are reviewed and published.
 
 ## Not yet implemented
 
