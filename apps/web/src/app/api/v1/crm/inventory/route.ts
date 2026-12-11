@@ -22,6 +22,7 @@ export async function POST(request: Request) {
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseRestUrl = supabaseUrl?.endsWith('/') ? supabaseUrl.slice(0, -1) : supabaseUrl;
 
   if (!supabaseUrl || !serviceRoleKey) {
     return NextResponse.json(
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
     // Scraped items enter the HRIH internal catalogue as inactive pending review.
     // The service-role key is used only on the server and must never use a NEXT_PUBLIC_ prefix.
     const response = await fetch(
-      `${supabaseUrl.replace(/\/$/, '')}/rest/v1/hrih_products`,
+      `${supabaseRestUrl}/rest/v1/hrih_products`,
       {
         method: 'POST',
         headers: {
