@@ -9,12 +9,16 @@ function cleanText(value) {
 }
 
 function metaContent(html, key) {
-  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const patterns = [
-    new RegExp('<meta[^>]+(?:property|name)=["\\']' + escaped + '["\\'][^>]+content=["\\']([^"\\']*)["\\'][^>]*>', 'i'),
-    new RegExp('<meta[^>]+content=["\\']([^"\\']*)["\\'][^>]+(?:property|name)=["\\']' + escaped + '["\\'][^>]*>', 'i'),
-  ];
-  for (const pattern of patterns) { const match = html.match(pattern); if (match) return cleanText(match[1]); }
+  const wanted = key.toLowerCase();
+  for (const tag of html.matchAll(/<meta\\b[^>]*>/gi)) {
+    const attributes = {};
+    for (const attr of tag[0].matchAll(/([^\\s=]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+      attributes[attr[1].toLowerCase()] = attr[2] ?? attr[3] ?? attr[4] ?? '';
+    }
+    if ((attributes.property ?? '').toLowerCase() === wanted || (attributes.name ?? '').toLowerCase() === wanted) {
+      return cleanText(attributes.content ?? '');
+    }
+  }
   return '';
 }
 
