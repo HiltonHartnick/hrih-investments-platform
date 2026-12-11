@@ -33,15 +33,22 @@ export async function POST(request: Request) {
 
   let body: InventoryPayload;
   try {
-    body = (await request.json()) as InventoryPayload;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return NextResponse.json({ error: 'JSON payload must be an object' }, { status: 400 });
+    }
+    body = parsed as InventoryPayload;
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
 
   const title = typeof body.title === 'string' ? body.title.trim() : '';
-  const price = typeof body.base_price === 'number'
-    ? body.base_price
-    : Number(body.base_price);
+  const rawPrice = body.base_price;
+  const price = typeof rawPrice === 'number'
+    ? rawPrice
+    : typeof rawPrice === 'string' && rawPrice.trim() !== ''
+      ? Number(rawPrice)
+      : Number.NaN;
   const category = typeof body.type === 'string' && body.type.trim()
     ? body.type.trim()
     : 'physical';
@@ -49,11 +56,19 @@ export async function POST(request: Request) {
     ? body.source_url.trim()
     : null;
 
-  if (!title || !Number.isFinite(price) || price < 0) {
+  if (!title || title.length > 250 || !Number.isFinite(price) || price < 0) {
     return NextResponse.json(
-      { error: 'A title and a valid non-negative base_price are required' },
+      { error: 'A title of 1–250 characters and a valid non-negative base_price are required' },
       { status: 400 },
     );
+  }
+
+  if (category.length > 80) {
+    return NextResponse.json({ error: 'type must be 80 characters or fewer' }, { status: 400 });
+  }
+
+  if (sourceUrl && sourceUrl.length > 2048) {
+    return NextResponse.json({ error: 'source_url must be 2048 characters or fewer' }, { status: 400 });
   }
 
   if (sourceUrl) {
