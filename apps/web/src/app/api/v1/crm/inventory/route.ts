@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     // Scraped items enter the HRIH internal catalogue as inactive pending review.
     // The service-role key is used only on the server and must never use a NEXT_PUBLIC_ prefix.
     const response = await fetch(
-      `${supabaseUrl.replace(/\\/$/, '')}/rest/v1/hrih_products`,
+      `${supabaseUrl.replace(/\/$/, '')}/rest/v1/hrih_products`,
       {
         method: 'POST',
         headers: {
