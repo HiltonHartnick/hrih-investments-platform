@@ -10,9 +10,9 @@ function cleanText(value) {
 
 function metaContent(html, key) {
   const wanted = key.toLowerCase();
-  for (const tag of html.matchAll(/<meta\\b[^>]*>/gi)) {
+  for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attributes = {};
-    for (const attr of tag[0].matchAll(/([^\\s=]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+    for (const attr of tag[0].matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
       attributes[attr[1].toLowerCase()] = attr[2] ?? attr[3] ?? attr[4] ?? '';
     }
     if ((attributes.property ?? '').toLowerCase() === wanted || (attributes.name ?? '').toLowerCase() === wanted) {
