@@ -29,3 +29,10 @@ test('does not accept a malformed or negative structured price', () => {
   const html = `<script type="application/ld+json">{"@type":"Product","name":"No Price","offers":{"price":"-5"}}</script>`;
   assert.equal(extractProductMetadata(html, 'https://shop.example/item').base_price, null);
 });
+
+test('reads metadata when content appears before property and supports single quotes', () => {
+  const html = `<meta content='Quoted title' property='og:title'><meta name="description" content="Short description">`;
+  const item = extractProductMetadata(html, 'https://shop.example/item');
+  assert.equal(item.title, 'Quoted title');
+  assert.equal(item.description, 'Short description');
+});
