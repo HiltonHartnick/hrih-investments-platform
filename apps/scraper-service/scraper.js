@@ -1,8 +1,31 @@
 import { setTimeout as delay } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
 
 const USER_AGENT = 'HRIH-InventoryBot/1.0 (+https://www.hrihinvestments.net.za)';
 const MAX_HTML_BYTES = 2_000_000;
 const MAX_REDIRECTS = 3;
+
+async function readLimitedText(response, maxBytes) {
+  const reader = response.body?.getReader();
+  if (!reader) return '';
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error('Response body exceeds the configured size limit.');
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, total).toString('utf8');
+}
 
 function cleanText(value) {
   return typeof value === 'string' ? value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/\s+/g, ' ').trim() : '';
@@ -107,8 +130,7 @@ export async function scrapeOne(url, allowedHosts) {
   const contentType = response.headers.get('content-type') ?? '';
   if (!contentType.includes('text/html') && !contentType.includes('application/xhtml+xml')) throw new Error('Source did not return HTML.');
   if (Number(response.headers.get('content-length') ?? 0) > MAX_HTML_BYTES) throw new Error('Source page exceeds the size limit.');
-  const html = await response.text();
-  if (Buffer.byteLength(html, 'utf8') > MAX_HTML_BYTES) throw new Error('Source page exceeds the size limit.');
+  const html = await readLimitedText(response, MAX_HTML_BYTES);
   return extractProductMetadata(html, finalUrl);
 }
 
@@ -138,6 +160,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   main().catch((error) => { console.error(`[Scraper] ${error.message}`); process.exitCode = 1; });
 }
