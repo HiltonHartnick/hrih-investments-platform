@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
 const contactEmail = "info@hrihinvestments.net.za";
-const personalEmail = "hiltonhartnick@gmail.com";
 const whatsappHref = "https://wa.me/27610776410?text=" + encodeURIComponent("Good day HRIH Investments, I would like to enquire about your business consulting and bookkeeping services.");
 const subject = encodeURIComponent("Business consultation enquiry");
 const body = encodeURIComponent(
   "Good day HRIH Investments,\n\nI would like to enquire about your business consulting and bookkeeping services.\n\nBusiness name:\nMy name:\nContact number:\nServices required:\nPreferred time to contact me:\n\nThank you."
 );
-const enquiryHref = `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${subject}&body=${body}`;
+const enquiryHref = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 const productEnquiryHref = (product: string) =>
-  `mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}&subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
+  `mailto:${contactEmail}?subject=${encodeURIComponent("PDF product enquiry: " + product)}&body=${encodeURIComponent("Good day HRIH Investments,\n\nI would like to register my interest in the " + product + ". Please notify me when the PDF is finalised and available.\n\nThank you.")}`;
 
 export const metadata: Metadata = {
   title: "Business Consulting, Bookkeeping & SME Support",
@@ -142,6 +141,41 @@ export default function BusinessConsultingPage() {
         </div>
       </section>
 
+
+      <section className="section bookkeeping-section" id="bookkeeping-pricing">
+        <div className="container">
+          <div className="section-heading">
+            <div className="eyebrow">Monthly bookkeeping support</div>
+            <h2>Clear service levels. Predictable monthly fees.</h2>
+            <p>Starting packages for South African businesses. Final fees depend on transaction volume, account complexity, record quality and agreed reporting requirements.</p>
+          </div>
+          <div className="services-grid">
+            <article className="service-card"><div className="index">01 / MICRO</div><h3>R1,850 <small>/ month</small></h3><p>Up to 50 transactions per month. For very small businesses needing organised records and basic monthly bookkeeping support.</p></article>
+            <article className="service-card"><div className="index">02 / STARTER</div><h3>R2,950 <small>/ month</small></h3><p>Up to 100 transactions per month. For growing owner-managed businesses needing regular reconciliations and clearer records.</p></article>
+            <article className="service-card"><div className="index">03 / GROWTH</div><h3>R4,950 <small>/ month</small></h3><p>Up to 200 transactions per month. For businesses needing more consistent monthly bookkeeping and management information.</p></article>
+            <article className="service-card"><div className="index">04 / MANAGED</div><h3>From R7,500 <small>/ month</small></h3><p>Up to 350 transactions per month, subject to a scoped review of systems, accounts and reporting needs.</p></article>
+          </div>
+          <div className="feature-panel" style={{ marginTop: 24 }}>
+            <div className="eyebrow">International remote bookkeeping</div>
+            <h3>Support for eligible international businesses</h3>
+            <p><strong>USD:</strong> Micro $175 · Starter $275 · Growth $450 · Managed from $750 per month.</p>
+            <p><strong>GBP:</strong> Micro £135 · Starter £215 · Growth £350 · Managed from £595 per month.</p>
+            <p>International packages cover remote bookkeeping support only. Local tax returns, statutory accounts sign-off, audit or assurance, payroll filings, VAT/GST/sales-tax returns, company-secretarial filings and tax-authority representation are excluded unless separately assessed, authorised, competent and contracted.</p>
+          </div>
+          <div className="feature-panel" style={{ marginTop: 16 }}>
+            <div className="eyebrow">One-off starting point</div>
+            <h3>Bookkeeping Readiness Review</h3>
+            <p><strong>R1,250 · $125 · £95</strong> for a limited review of one entity's supplied records, a missing-document and discrepancy list, and written next steps. Scope and availability are confirmed before booking.</p>
+            <p>Additional transaction volumes, bank/payment accounts, payroll, historical catch-up work and forecasting are quoted separately. Prices are proposed starting rates, subject to written scope and capacity confirmation.</p>
+          </div>
+          <p className="products-note">HRIH Investments is not VAT registered and does not charge South African VAT. International prices are quoted in the agreed currency; transfer, payment-provider and foreign-exchange fees must be confirmed before engagement. Any foreign indirect tax is considered only where legally required. No automatic currency conversion is promised.</p>
+          <div className="hero-actions">
+            <a className="button button-gold" href={enquiryHref}>Request a bookkeeping quotation</a>
+            <a className="button button-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">Discuss packages on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
       <section className="section" id="approach" style={{ background: "#0a111c" }}>
         <div className="container split">
           <div>
@@ -185,7 +219,7 @@ export default function BusinessConsultingPage() {
             <div className="eyebrow">Let's talk about your business</div>
             <h2>Ready for more structure and better business support?</h2>
             <p>Contact HRIH Investments to discuss your requirements and request a consultation. We will respond to arrange the next step.</p>
-            <p><a className="text-link" href={`mailto:${contactEmail}?cc=${encodeURIComponent(personalEmail)}`}>{contactEmail}</a><br /><a className="text-link" href={`mailto:${personalEmail}`}>Or email Hilton directly: {personalEmail}</a></p>
+            <p><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
           </div>
           <a className="button button-gold" href={enquiryHref}>Enquire with HRIH Investments</a>
         </div>
